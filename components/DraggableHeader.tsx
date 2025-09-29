@@ -76,7 +76,7 @@ const DraggableHeader: React.FC<DraggableHeaderProps> = ({ config, className = '
       setComponentSize(prev => ({
         ...prev,
         [element]: {
-          scale: Math.max(0.5, Math.min(2, prev[element as keyof ComponentSize].scale + delta))
+          scale: Math.max(0.5, Math.min(2, (prev[element as keyof ComponentSize] as { scale: number }).scale + delta))
         }
       }));
     }
@@ -224,7 +224,7 @@ const DraggableHeader: React.FC<DraggableHeaderProps> = ({ config, className = '
       return (
         <div key={index} className="relative">
           <button
-            onClick={(e) => {
+            onClick={() => {
               if (!isDraggable) {
                 handleDropdownToggle(item.label);
               }
@@ -283,7 +283,7 @@ const DraggableHeader: React.FC<DraggableHeaderProps> = ({ config, className = '
     return (
       <button
         key={index}
-        onClick={(e) => {
+        onClick={() => {
           if (!isDraggable && item.onClick) {
             item.onClick();
           }
@@ -310,7 +310,7 @@ const DraggableHeader: React.FC<DraggableHeaderProps> = ({ config, className = '
     if (element === 'logo') {
       // Logo uses width/height, no scale transform needed
     } else if (element === 'leftNav' || element === 'rightNav') {
-      transform = `translate(-50%, -50%) scale(${size.scale})`;
+      transform = `translate(-50%, -50%) scale(${(size as { scale: number }).scale})`;
     }
     
     return {

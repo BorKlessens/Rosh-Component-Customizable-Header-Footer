@@ -71,7 +71,7 @@ const DraggableFooter: React.FC<DraggableFooterProps> = ({ config, className = '
       setComponentSize(prev => ({
         ...prev,
         [element]: {
-          scale: Math.max(0.5, Math.min(2, prev[element as keyof FooterComponentSize].scale + delta))
+          scale: Math.max(0.5, Math.min(2, (prev[element as keyof FooterComponentSize] as { scale: number }).scale + delta))
         }
       }));
     }
@@ -276,7 +276,7 @@ const DraggableFooter: React.FC<DraggableFooterProps> = ({ config, className = '
     if (element === 'logo') {
       // Logo uses width/height, no scale transform needed
     } else if (element === 'sections' || element === 'social') {
-      transform = `translate(-50%, -50%) scale(${size.scale})`;
+      transform = `translate(-50%, -50%) scale(${(size as { scale: number }).scale})`;
     }
     
     return {

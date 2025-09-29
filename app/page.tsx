@@ -7,13 +7,11 @@ import Footer from '@/components/Footer';
 import DraggableFooter from '@/components/DraggableFooter';
 import { 
   defaultHeaderConfig, 
-  alternativeConfigs, 
-  createCustomHeader 
+  alternativeConfigs
 } from '@/config/headerConfig';
 import { 
   defaultFooterConfig, 
-  alternativeFooterConfigs, 
-  createCustomFooter 
+  alternativeFooterConfigs
 } from '@/config/footerConfig';
 import { HeaderConfig, FooterConfig } from '@/types/header';
 
@@ -127,21 +125,21 @@ export default function Home() {
                     {activeComponent === 'header' ? (
                       <>
                         <div className="bg-white px-2 py-1 rounded border">
-                          <strong>Links:</strong> {Math.round((currentSizes as any).leftNav.scale * 100)}%
+                          <strong>Links:</strong> {Math.round((currentSizes as { leftNav: { scale: number } }).leftNav.scale * 100)}%
                         </div>
                         {(currentConfig as HeaderConfig).rightNavigation && (
                           <div className="bg-white px-2 py-1 rounded border">
-                            <strong>Rechts:</strong> {Math.round((currentSizes as any).rightNav.scale * 100)}%
+                            <strong>Rechts:</strong> {Math.round((currentSizes as { rightNav: { scale: number } }).rightNav.scale * 100)}%
                           </div>
                         )}
                       </>
                     ) : (
                       <>
                         <div className="bg-white px-2 py-1 rounded border">
-                          <strong>Secties:</strong> {Math.round((currentSizes as any).sections.scale * 100)}%
+                          <strong>Secties:</strong> {Math.round((currentSizes as { sections: { scale: number } }).sections.scale * 100)}%
                         </div>
                         <div className="bg-white px-2 py-1 rounded border">
-                          <strong>Social:</strong> {Math.round((currentSizes as any).social.scale * 100)}%
+                          <strong>Social:</strong> {Math.round((currentSizes as { social: { scale: number } }).social.scale * 100)}%
                         </div>
                       </>
                     )}
@@ -220,7 +218,7 @@ export default function Home() {
                 <div>
                   <h3 className="font-semibold text-gray-900">🎯 1. Drag & Drop Editor</h3>
                   <p className="text-gray-600">
-                    Selecteer "Custom (Drag & Drop)" om componenten visueel te verplaatsen 
+                    Selecteer &quot;Custom (Drag &amp; Drop)&quot; om componenten visueel te verplaatsen 
                     en verschillende layouts te testen in de live demo.
                   </p>
                 </div>
